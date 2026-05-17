@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modo fácil</title>
+</head>
+
+ <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        * {
+            font-family: "Press Start 2P", system-ui;
+            font-weight: 400;
+            font-style: normal;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #222;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .close-btn {
+            font-size: 24px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #FF0000;
+            text-shadow: 0 0 5px #FF0000, 0 0 5px;
+        }
+
+        .header h2,
+        p {
+            color: white;
+            text-shadow: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .card-container {
+            width: 150px;
+            height: 150px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .card-input {
+            display: none;
+        }
+
+        .card-input:checked+.card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .front,
+        .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            border-radius: 8px;
+        }
+
+        .front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background-image: url('imagens/cartaDifícil.png');
+            background-size: cover;
+            background-position: center;
+            background-color: white;
+        }
+
+        .back {
+            background-color: #555;
+            transform: rotateY(180deg);
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+
+        .hud {
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        .R1 {
+            transform: rotateY(180deg);
+            width: 280px;
+            position: absolute;
+            top: 5%;
+            right: 10%;
+        }
+
+        .closeContaienr {
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 5%;
+            left: 4%;
+        }
+
+        .close-btn {
+            color: black;
+        }
+
+        .containerCardsHelp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: absolute;
+
+            left: -10%;
+            bottom: 20%;
+        }
+
+        .cardHelp {
+            height: 500px;
+            width: 250px;
+            background-color: #FF7D10;
+            border-radius: 10px;
+            transform: rotate(30deg);
+            transition: 0.5s ease;
+        }
+
+        .cardHelp:hover {
+            transform: rotate(40deg);
+        }
+    </style>
+
+<body>
+    <div class="closeContaienr">
+        <a href="modo.html" class="close-btn">X</a>
+    </div>
+    <img src="imagens/difícilR1.png" class="R1" alt="Mascote">
+
+
+    <div class="header">
+        <h3>Modo Difícil</h3>
+
+        <h2>Tempo: <span data-js="timer">00:00</span></h2>
+        <p data-js="round">Round 1</p>
+    </div>
+
+    <div class="grid" data-game-mode="dificil">
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+        <label class="card-container"><input type="checkbox" class="card-input">
+            <div class="card-inner">
+                <div class="front"></div>
+                <div class="back"></div>
+            </div>
+        </label>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrimp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 
+ PRA DESENVOLVER JS:
+  
+  Evita criar estilos inline no js, sempre que precisar alterar um estado 
+  cria uma classe lá no css e apenas alternar a classe no js:
+
+   Estrutura de classes:
+    .grid (container principal)
+    .card-container (o label do checkbox)
+    .card-inner (container da animação)
+    
+   Não altere a estrutura de layout sem me avisar para não quebrarmos o visual das telas  -->
+
+
+    <div class="bolhas">
+        <div class="esfera glass-1"></div>
+        <div class="esfera glass-2"></div>
+        <div class="esfera glass-3"></div>
+    </div>
+    <div class="luz roxo-profundo"></div>
+
+    <h1>Escolha o modo de jogo</h1>
+
+    <div id="container">
+        <div class="cardOption">
+            <div class="modo">
+                <img src="imagens/Fácil.jpeg" alt="Modo Fácil">
+                <ul>
+                    <h4>Modo Fácil</h4>
+                    <li>(5 minutos)</li>
+                    <li>1. Sem mecânicas</li>
+                    <li>2. Cartas auto explicativas</li>
+                </ul>
+                <a href="facil.html"><button>Jogar</button></a>
+            </div>
+        </div>
+        <div class="cardOption active">
+            <div class="modo">
+                <img src="imagens/Médio.jpeg" alt="Modo Médio">
+                <ul>
+                    <h4>Modo Médio</h4>
+                    <li>(3 minutos)</li>
+                    <br>
+                    <li>1. Ampulheta (+20s)</li>
+                    <li>2. Bomba (-30s)</li>
+                </ul>
+                <a href="medio.html"><button>Jogar</button></a>
+            </div>
+            </a>
+        </div>
+        <div class="cardOption">
+            <div class="modo">
+                <img src="imagens/Difícil.jpeg" alt="Modo Difícil">
+                <ul>
+                    <h4>Modo Difícil</h4>
+                    <li>(2 minutos)</li>
+                    <br>
+                    <li>1. Ampulhetas raras (+20s)</li>
+                    <li>2. Bombas frequentes (-30s)</li>
+                </ul>
+                <a href="dificil.html"><button>Jogar</button></a>
+            </div>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
